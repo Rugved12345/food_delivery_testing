@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveBite | Premium Food Delivery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-burger"></i>
+                <span>CraveBite</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="btn btn-primary d-none-mobile">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Items will be injected here via JS -->
+            <div class="empty-cart-message">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full disabled" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">🔥 #1 Food Delivery App</div>
+                <h1>Crave It?<br><span class="highlight">We Deliver It.</span></h1>
+                <p>Experience the fastest delivery of your favorite hot and fresh meals right to your doorstep. No waiting, just eating.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-large">Order Now</button>
+                    <button class="btn btn-outline btn-large">Explore Menu</button>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>5k+</h4>
+                        <p>Restaurants</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>30m</h4>
+                        <p>Delivery Time</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9</h4>
+                        <p>Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-wrapper">
+                    <!-- Placeholder using Unsplash source -->
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1599&q=80" alt="Delicious Burger" class="main-img">
+                    <div class="floating-card score-card">
+                        <i class="fa-solid fa-star"></i>
+                        <div>
+                            <strong>4.9/5</strong>
+                            <span>10k+ Reviews</span>
+                        </div>
+                    </div>
+                    <div class="floating-card delivery-card">
+                        <div class="delivery-icon">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <div>
+                            <strong>Fast Delivery</strong>
+                            <span>Under 30 mins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It <span class="highlight">Works</span></h2>
+            <p>Get your favorite food in 3 simple steps</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span class="step-num">01</span>
+                </div>
+                <h3>Choose Meal</h3>
+                <p>Browse our extensive menu and select your favorite delicious meals.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span class="step-num">02</span>
+                </div>
+                <h3>Make Payment</h3>
+                <p>Pay quickly and securely using your preferred payment method.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span class="step-num">03</span>
+                </div>
+                <h3>Enjoy Food</h3>
+                <p>Food is prepared and delivered hot right to your doorstep.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="section-header">
+            <h2>Our Popular <span class="highlight">Dishes</span></h2>
+            <p>Explore the most loved dishes by our customers</p>
+        </div>
+        
+        <div class="menu-filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Burgers</button>
+            <button class="filter-btn">Pizza</button>
+            <button class="filter-btn">Asian</button>
+            <button class="filter-btn">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Product 1 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classic Cheeseburger">
+                    <div class="food-price">$12.99</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.8 (1.2k)</div>
+                    <h3>Classic Cheeseburger</h3>
+                    <p>Juicy beef patty with melted cheese, lettuce, and secret sauce.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="1" data-name="Classic Cheeseburger" data-price="12.99" data-img="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Margherita Pizza">
+                    <div class="food-price">$16.50</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.9 (2.1k)</div>
+                    <h3>Margherita Pizza</h3>
+                    <p>Wood-fired pizza with fresh mozzarella, basil, and tomato sauce.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="2" data-name="Margherita Pizza" data-price="16.50" data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sushi Combo">
+                    <div class="food-price">$24.00</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.7 (800)</div>
+                    <h3>Premium Sushi Combo</h3>
+                    <p>Assorted fresh sushi rolls with tuna, salmon, and avocado.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="3" data-name="Premium Sushi Combo" data-price="24.00" data-img="https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spicy Noodles">
+                    <div class="food-price">$14.25</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.6 (500)</div>
+                    <h3>Spicy Garlic Noodles</h3>
+                    <p>Stir-fried noodles with garlic, chili, and mixed vegetables.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="4" data-name="Spicy Garlic Noodles" data-price="14.25" data-img="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthy Salad">
+                    <div class="food-price">$11.50</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.9 (950)</div>
+                    <h3>Fresh Avocado Salad</h3>
+                    <p>Organic mixed greens with avocado, cherry tomatoes & vinaigrette.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="5" data-name="Fresh Avocado Salad" data-price="11.50" data-img="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="food-card">
+                <div class="food-img">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c8e9e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ice Cream">
+                    <div class="food-price">$8.99</div>
+                </div>
+                <div class="food-info">
+                    <div class="food-rating"><i class="fa-solid fa-star"></i> 4.8 (1.5k)</div>
+                    <h3>Berry Ice Cream</h3>
+                    <p>Homemade artisanal ice cream with fresh mixed berries.</p>
+                    <div class="food-action">
+                        <button class="add-to-cart-btn" data-id="6" data-name="Berry Ice Cream" data-price="8.99" data-img="https://images.unsplash.com/photo-1563805042-7684c8e9e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="menu-action-bottom">
+            <button class="btn btn-outline btn-large">View Full Menu</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo footer-logo">
+                    <i class="fa-solid fa-burger"></i>
+                    <span>CraveBite</span>
+                </a>
+                <p>Bringing your favorite flavors right to your doorstep with love and speed. Dive into the world of deliciousness.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Subscribe</h4>
+                <p>Get exclusive deals and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CraveBite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
